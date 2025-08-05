@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Teacher Login Form">
+    <meta name="author" content="YourName">
+    <meta name="keywords" content="Teacher Login, College, University">
+
+    <title>Naipunya - Teacher Login</title>
+
+    <link href="{% static 'reg/vendor/mdi-font/css/material-design-iconic-font.min.css' %}" rel="stylesheet" media="all">
+    <link href="{% static 'reg/vendor/font-awesome-4.7/css/font-awesome.min.css' %}" rel="stylesheet" media="all">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="{% static 'reg/vendor/select2/select2.min.css' %}" rel="stylesheet" media="all">
+    <link href="{% static 'reg/vendor/datepicker/daterangepicker.css' %}" rel="stylesheet" media="all">
+    <link href="{% static 'reg/css/main.css' %}" rel="stylesheet" media="all">
+
+    <style>
+        .title {
+            color: #f6852a; 
+            text-align: center;
+        }
+        .form-container {
+            text-align: center; 
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px; 
+        }
+        .col-6 {
+            width: 48%;
+        }
+        .btn {
+            margin-top: 20px;
+        }
+        .register-text {
+    font-size: 16px;
+    color: #333;
+    text-align: center; /* Center the text */
+    margin-top: 20px; /* Add some space above */
+}
+
+.register-link {
+    color: #f6852a; /* Link color similar to the title color */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Make the link bold */
+    padding-left: 5px; /* Add a small space between the text and link */
+}
+
+.register-link:hover {
+    color: #ff8c00; /* Slightly darker shade on hover */
+    text-decoration: underline; /* Add underline on hover */
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper bg-gra-02 p-t-130 p-b-100 font-poppins" style="margin-top: -120px;">
+        <div class="wrapper wrapper--w680">
+            <div class="card card-4">
+                <div class="card-body" style="margin-top: 79px;">
+                    <h2 class="title">Teacher Login</h2>
+
+                    <!-- Display error message if any -->
+                    {% if msg %}
+                    <div class="alert alert-danger">
+                        <p>{{ msg }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Login Form -->
+                    <form method="POST" id="loginForm">
+                        {% csrf_token %}
+                        
+                        <!-- Email Field -->
+                        <div class="row row-space">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <label class="label">Email</label>
+                                    <input class="input--style-4" type="email" name="email" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="row row-space">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <label class="label">Password</label>
+                                    <input class="input--style-4" type="password" name="password" placeholder="Enter your password" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-container">
+                            <button class="btn btn--radius-2 btn--blue" type="submit">Login</button>
+                        </div>
+                        <p class="register-text">Not registered yet? <a class="register-link" href="/teacher_register/">Register</a></p>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

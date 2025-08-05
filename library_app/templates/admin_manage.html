@@ -1,0 +1,88 @@
+{% extends 'admin.html' %}
+
+{% block content %}
+    <!-- Card Container -->
+    <div class="details-cards-container">
+        <div class="card" style="width: 800px;">
+            <h3>Student Details</h3>
+            <p>Total Students: <mark>{{ total_students }}</mark></p>
+            <a href="/students_list/" class="btn btn-primary">View Students</a>
+        </div>
+
+        <div class="card"style="width: 800px;">
+            <h3>Teacher Details</h3>
+            <p>Total Teachers: <mark>{{ total_teacher }}</mark></p>
+            <a href="/teachers_list/" class="btn btn-primary">View Teachers</a>
+        </div>
+
+        <div class="card"style="width: 800px;">
+            <h3>Library Details</h3>
+            <p>Total Library Members: <mark>{{ total_books }}</mark></p>
+            <a href="/adlibrary_list/" class="btn btn-primary">Manage Library</a>
+        </div>
+    </div>
+
+    <style>
+        /* Container Styling */
+        .details-cards-container {
+            display: flex;
+            flex-direction: column;  /* Stack cards vertically */
+            gap: 20px;               /* Space between each card */
+            margin: 100px auto 30px;
+            max-width: 600px;        /* Center container */
+        }
+
+        /* Card Styling */
+        .card {
+            background-color: #f9f9fb;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #1a1a2e;
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #4d4d4d;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* Button Styling */
+        .btn {
+            background-color: #12243d;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0f5bb5;
+        }
+
+        /* Optional Media Query for Small Screens */
+        @media (max-width: 768px) {
+            .details-cards-container {
+                width: 100%;  /* Allow full-width cards for smaller screens */
+            }
+        }
+    </style>
+{% endblock %}
